@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishnupriya S | Portfolio</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins','Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+--primary: #6a11cb;
+--secondary: #8e44ad;
+--accent: #ffd700;
+--light: #f4f4f4;
+--dark: #0a0a0a;
+--text-light: #e0e0e0;
+}
+
+body{
+background:linear-gradient(-45deg, #6a11cb, #8e44ad, #9b59b6, #2575fc);
+background-size:400% 400%;
+animation:gradientBG 15s ease infinite;
+color:white;
+transition:0.5s;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes float{
+0%, 100%{transform:translateY(0px);}
+50%{transform:translateY(-20px);}
+}
+
+@keyframes glow{
+0%, 100%{box-shadow:0 0 20px rgba(255,215,0,0.5);}
+50%{box-shadow:0 0 40px rgba(255,215,0,0.8);}
+}
+
+@keyframes slideInDown{
+from{opacity:0; transform:translateY(-30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideInUp{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.light-mode{
+background:#f0f2f5;
+color:#333;
+animation:none;
+}
+
+.light-mode .hero,
+.light-mode .section,
+.light-mode .card{
+background:rgba(255,255,255,0.95) !important;
+color:#333;
+}
+
+.light-mode h2,
+.light-mode .section h2{
+color:#6a11cb;
+}
+
+.light-mode .btn{
+color:white;
+background:linear-gradient(135deg,#6a11cb,#8e44ad);
+}
+
+.light-mode .skill-name{
+color:#333;
+}
+
+header{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+position:relative;
+overflow:hidden;
+}
+
+header::before{
+content:'';
+position:absolute;
+width:400px;
+height:400px;
+background:radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+border-radius:50%;
+top:-100px;
+right:-100px;
+animation:float 6s ease-in-out infinite;
+}
+
+header::after{
+content:'';
+position:absolute;
+width:300px;
+height:300px;
+background:radial-gradient(circle, rgba(255,159,243,0.1) 0%, transparent 70%);
+border-radius:50%;
+bottom:-50px;
+left:-100px;
+animation:float 8s ease-in-out infinite reverse;
+}
+
+.hero{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+padding:50px 40px;
+border-radius:30px;
+text-align:center;
+max-width:800px;
+width:100%;
+box-shadow:0 20px 60px rgba(0,0,0,0.3);
+border:1px solid rgba(255,255,255,0.2);
+animation:slideInDown 0.8s ease;
+position:relative;
+z-index:1;
+}
+
+.profile{
+width:200px;
+height:200px;
+border-radius:50%;
+background:linear-gradient(135deg,#ffd700,#ff9ff3);
+display:flex;
+justify-content:center;
+align-items:center;
+margin:auto;
+font-size:90px;
+font-weight:bold;
+color:#6a11cb;
+border:6px solid white;
+box-shadow:0 10px 40px rgba(255,215,0,0.4);
+animation:glow 3s ease-in-out infinite, float 4s ease-in-out infinite;
+position:relative;
+}
+
+h1{
+font-size:3.5rem;
+margin-top:25px;
+font-weight:800;
+background:linear-gradient(135deg, #ffd700, #ff9ff3);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-clip:text;
+letter-spacing:-1px;
+}
+
+.subtitle{
+margin-top:15px;
+font-size:1.3rem;
+min-height:40px;
+font-weight:300;
+letter-spacing:0.5px;
+}
+
+#typing{
+border-right:3px solid #ffd700;
+padding-right:8px;
+animation:blink 0.7s infinite;
+font-weight:500;
+}
+
+@keyframes blink{
+0%, 49%{border-right-color:#ffd700;}
+50%, 100%{border-right-color:transparent;}
+}
+
+.btn{
+display:inline-block;
+margin:12px;
+padding:14px 32px;
+background:linear-gradient(135deg,#ffd700,#ffb84d);
+color:#6a11cb;
+text-decoration:none;
+border:none;
+border-radius:30px;
+font-weight:700;
+cursor:pointer;
+transition:all 0.3s ease;
+box-shadow:0 5px 20px rgba(255,215,0,0.3);
+font-size:1rem;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 30px rgba(255,215,0,0.5);
+}
+
+.btn:active{
+transform:translateY(-1px);
+}
+
+.light-mode .btn:hover{
+box-shadow:0 8px 30px rgba(106,17,203,0.3);
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding-bottom:60px;
+}
+
+.section{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+padding:40px;
+margin:30px 0;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.2);
+animation:slideInUp 0.8s ease;
+transition:all 0.3s ease;
+}
+
+.section:hover{
+background:rgba(255,255,255,0.15);
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+.section h2{
+color:#ffd700;
+margin-bottom:20px;
+font-size:2.2rem;
+font-weight:800;
+position:relative;
+padding-bottom:15px;
+}
+
+.section h2::after{
+content:'';
+position:absolute;
+bottom:0;
+left:0;
+width:60px;
+height:4px;
+background:linear-gradient(90deg,#ffd700,#ff9ff3);
+border-radius:2px;
+}
+
+.about-content{
+line-height:1.8;
+font-size:1.05rem;
+color:#e0e0e0;
+}
+
+.about-content p{
+margin-bottom:20px;
+}
+
+.education-card{
+background:rgba(255,215,0,0.1);
+padding:25px;
+border-radius:15px;
+margin:15px 0;
+border-left:5px solid #ffd700;
+transition:all 0.3s ease;
+}
+
+.education-card:hover{
+background:rgba(255,215,0,0.15);
+transform:translateX(5px);
+}
+
+.education-label{
+font-weight:700;
+color:#ffd700;
+font-size:0.95rem;
+text-transform:uppercase;
+letter-spacing:1px;
+}
+
+.education-value{
+font-size:1.2rem;
+margin-top:5px;
+color:#fff;
+}
+
+.skill{
+margin:20px 0;
+}
+
+.skill-name{
+display:flex;
+justify-content:space-between;
+margin-bottom:8px;
+font-weight:600;
+font-size:1.05rem;
+color:#ffd700;
+}
+
+.skill-percentage{
+color:#b0b0b0;
+}
+
+.progress{
+height:22px;
+background:rgba(255,255,255,0.1);
+border-radius:15px;
+overflow:hidden;
+border:1px solid rgba(255,215,0,0.2);
+}
+
+.progress-bar{
+height:100%;
+background:linear-gradient(90deg,#ffd700,#ff9ff3);
+border-radius:15px;
+animation:slideInUp 1s ease forwards;
+box-shadow:0 0 15px rgba(255,215,0,0.5);
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+margin-top:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.12);
+padding:30px;
+border-radius:20px;
+transition:all 0.3s ease;
+border:1px solid rgba(255,255,255,0.2);
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:-50%;
+right:-50%;
+width:200px;
+height:200px;
+background:radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+border-radius:50%;
+}
+
+.card:hover{
+transform:translateY(-15px);
+background:rgba(255,255,255,0.15);
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.card h3{
+font-size:1.4rem;
+color:#ffd700;
+margin-bottom:12px;
+position:relative;
+z-index:1;
+}
+
+.card p{
+color:#d0d0d0;
+line-height:1.6;
+font-size:0.95rem;
+position:relative;
+z-index:1;
+}
+
+.card-icon{
+font-size:3rem;
+margin-bottom:15px;
+opacity:0.8;
+}
+
+.socials{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.socials a{
+color:white;
+font-size:2.2rem;
+transition:all 0.3s ease;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:55px;
+height:55px;
+background:rgba(255,215,0,0.15);
+border-radius:50%;
+border:2px solid rgba(255,215,0,0.3);
+}
+
+.socials a:hover{
+background:linear-gradient(135deg,#ffd700,#ff9ff3);
+color:#6a11cb;
+transform:translateY(-8px);
+box-shadow:0 10px 30px rgba(255,215,0,0.4);
+border-color:rgba(255,215,0,0.8);
+}
+
+.contact-section{
+text-align:center;
+}
+
+.contact-info{
+font-size:1.2rem;
+margin:20px 0;
+}
+
+.contact-info a{
+color:#ffd700;
+text-decoration:none;
+font-weight:600;
+transition:all 0.3s ease;
+}
+
+.contact-info a:hover{
+text-decoration:underline;
+}
+
+footer{
+text-align:center;
+padding:30px 20px;
+background:rgba(0,0,0,0.3);
+margin-top:40px;
+font-size:0.95rem;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* Responsive Design */
+@media(max-width:768px){
+h1{
+font-size:2.5rem;
+}
+
+.hero{
+padding:35px 25px;
+}
+
+.profile{
+width:150px;
+height:150px;
+font-size:60px;
+}
+
+.section{
+padding:25px;
+}
+
+.section h2{
+font-size:1.8rem;
+}
+
+.projects{
+grid-template-columns:1fr;
+}
+
+.socials{
+gap:15px;
+}
+
+.socials a{
+width:48px;
+height:48px;
+font-size:1.8rem;
+}
+
+.btn{
+padding:12px 24px;
+margin:8px;
+font-size:0.95rem;
+}
+
+.subtitle{
+font-size:1rem;
+}
+
+#typing{
+border-right:2px solid #ffd700;
+}
+}
+
+@media(max-width:480px){
+h1{
+font-size:2rem;
+}
+
+.profile{
+width:120px;
+height:120px;
+font-size:50px;
+}
+
+.hero{
+padding:25px 15px;
+border-radius:20px;
+}
+
+.section{
+padding:20px;
+border-radius:15px;
+margin:20px 0;
+}
+
+.section h2{
+font-size:1.5rem;
+}
+
+.btn{
+padding:10px 20px;
+margin:6px;
+font-size:0.9rem;
+}
+
+.subtitle{
+font-size:0.9rem;
+}
+
+.contact-info{
+font-size:1rem;
+}
+
+.education-value,
+.skill-name{
+font-size:1rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="hero">
+
+<div class="profile">VS</div>
+
+<h1>Vishnupriya S</h1>
+
+<p class="subtitle">
+<span id="typing"></span>
+</p>
+
+<div>
+<a href="#contact" class="btn">💬 Contact Me</a>
+<a href="resume.pdf" download class="btn">📄 Download Resume</a>
+<button id="themeToggle" class="btn">🌙 Light Mode</button>
+</div>
+
+<div class="socials">
+<a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+<a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+<a href="https://github.com" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+</div>
+
+</div>
+</header>
+
+<div class="container">
+
+<section class="section">
+<h2>✨ About Me</h2>
+
+<div class="about-content">
+<p>
+I am a passionate third-year degree student with a strong passion for the Information Technology field. Technology has always been my favorite area of study, and I am highly motivated to continuously expand my knowledge and skills in this dynamic domain.
+</p>
+
+<p>
+I have earned certifications in Robotics, Ruby, and Data Analytics, which have helped me develop both technical expertise and problem-solving abilities.
+</p>
+
+<p>
+I am particularly passionate about developing websites, software, and applications. I enjoy exploring innovative approaches to creating effective digital solutions that make a meaningful impact.
+</p>
+</div>
+</section>
+
+<section class="section">
+<h2>🎓 Education</h2>
+
+<div class="education-card">
+<div class="education-label">College</div>
+<div class="education-value">Yuvakshetra Institute of Management Studies</div>
+</div>
+
+<div class="education-card">
+<div class="education-label">Course</div>
+<div class="education-value">BCA (Bachelor of Computer Applications)</div>
+</div>
+
+<div class="education-card">
+<div class="education-label">Expected Year</div>
+<div class="education-value">2024</div>
+</div>
+
+<div class="education-card">
+<div class="education-label">Certifications</div>
+<div class="education-value">Robotics • Ruby • Data Analytics</div>
+</div>
+</section>
+
+<section class="section">
+<h2>🚀 Skills</h2>
+
+<div class="skill">
+<div class="skill-name">
+<span>HTML5</span>
+<span class="skill-percentage">90%</span>
+</div>
+<div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-name">
+<span>CSS3 & Responsive Design</span>
+<span class="skill-percentage">85%</span>
+</div>
+<div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-name">
+<span>JavaScript</span>
+<span class="skill-percentage">70%</span>
+</div>
+<div class="progress"><div class="progress-bar" style="width:70%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-name">
+<span>Data Analytics & Visualization</span>
+<span class="skill-percentage">80%</span>
+</div>
+<div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-name">
+<span>Ruby & Backend Development</span>
+<span class="skill-percentage">75%</span>
+</div>
+<div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+</div>
+
+</section>
+
+<section class="section">
+<h2>💼 Projects</h2>
+
+<div class="projects">
+
+<div class="card">
+<div class="card-icon">🌐</div>
+<h3>Portfolio Website</h3>
+<p>Personal website showcasing my skills, achievements, and professional journey with modern design principles.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">📋</div>
+<h3>Student Management System</h3>
+<p>Comprehensive system for managing student records, grades, and academic information with intuitive interface.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">📊</div>
+<h3>Data Analytics Dashboard</h3>
+<p>Interactive dashboard for real-time data visualization and analytics with dynamic charts and insights.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section contact-section" id="contact">
+<h2>📞 Contact Me</h2>
+<p style="font-size:1.1rem; color:#d0d0d0; margin:20px 0;">Feel free to reach out! I'd love to hear from you.</p>
+<div class="contact-info">
+<p>📧 <a href="mailto:vishnupriyas123hey@gmail.com">vishnupriyas123hey@gmail.com</a></p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 Vishnupriya S | Portfolio Website | Designed with ❤️</p>
+</footer>
+
+<script>
+const text = "BCA Student | Web Developer | Technology Enthusiast";
+let i = 0;
+
+function typeWriter(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,80);
+}
+}
+
+window.addEventListener('load', typeWriter);
+
+const toggleBtn = document.getElementById("themeToggle");
+
+toggleBtn.addEventListener("click", () => {
+document.body.classList.toggle("light-mode");
+
+if(document.body.classList.contains("light-mode")){
+toggleBtn.innerHTML = "☀️ Dark Mode";
+localStorage.setItem("theme", "light");
+}else{
+toggleBtn.innerHTML = "🌙 Light Mode";
+localStorage.setItem("theme", "dark");
+}
+});
+
+// Check for saved theme preference
+window.addEventListener('load', () => {
+const savedTheme = localStorage.getItem("theme");
+if(savedTheme === "light"){
+document.body.classList.add("light-mode");
+toggleBtn.innerHTML = "☀️ Dark Mode";
+}
+});
+
+// Smooth scroll offset for fixed headers
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+const href = this.getAttribute('href');
+if(href !== '#'){
+e.preventDefault();
+const element = document.querySelector(href);
+if(element){
+element.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+}
+});
+});
+</script>
+
+</body>
+</html>
